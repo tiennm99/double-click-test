@@ -37,6 +37,7 @@
             color: red;
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tiennm99/aboutme@1" data-profile="https://aboutme.tiennm99.workers.dev/profile.json" defer></script>
 </head>
 <body>
 <div class="container" id="mainContainer">
@@ -86,7 +87,10 @@
     }
 
     function onClick() {
-        return function () {
+        return function (event) {
+            // Clicks inside the widget's shadow DOM reach the body as host clicks.
+            if (event.target.localName === 'aboutme-widget') return;
+
             const currentMillis = new Date().getTime();
             const deltaMillis = currentMillis - lastClickMillis;
 
